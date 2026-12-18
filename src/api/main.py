@@ -16,5 +16,7 @@ def health_check() -> dict[str, str]:
 
 @app.post("/add", response_model=AddResponse)
 def add_numbers(payload: AddRequest) -> AddResponse:
-    total = add(payload.a, payload.b)
+    a = payload.a
+    b = payload.b
+    total = add(a, b)
     return AddResponse(result=total)
